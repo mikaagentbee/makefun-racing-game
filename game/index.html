@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberline Grand Prix — original top-down racing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- HUD: kept off the road, top and bottom edges only -->
+<div id="hud" aria-hidden="true">
+  <div id="hud-top">
+    <div class="hud-box" id="hud-lap">LAP 1/3</div>
+    <div class="hud-box" id="hud-pos">P5/5</div>
+    <div class="hud-box" id="hud-time">0:00.000</div>
+  </div>
+  <div id="hud-track">EMBER RING</div>
+  <div id="hud-right">
+    <canvas id="minimap" width="180" height="140"></canvas>
+    <div class="hud-box small" id="hud-best">BEST --:--.---</div>
+  </div>
+  <div id="hud-bottom">
+    <div id="hud-speed-wrap"><span id="hud-speed">0</span><span id="hud-speed-unit">km/h</span></div>
+    <div id="hud-flags">
+      <div class="hud-box warn hidden" id="hud-offroad">OFF TRACK — SLOWING</div>
+      <div class="hud-box drift hidden" id="hud-drift">DRIFT!</div>
+    </div>
+  </div>
+  <div id="countdown" class="hidden">3</div>
+  <div id="hud-msg" class="hidden">GO!</div>
+  <div id="hud-mute">SOUND ON (M)</div>
+  <div id="hud-help">WASD / arrows drive · SPACE drift · P pause · R restart</div>
+</div>
+
+<!-- Menu: track and car select -->
+<div id="menu">
+  <h1>EMBERLINE<br>GRAND PRIX</h1>
+  <p class="sub">An original top-down racer — 2 tracks · 3 cars · 5-car field · 3 laps</p>
+  <div class="menu-card">
+    <div class="menu-row"><span class="k">TRACK</span><span id="menu-track">—</span></div>
+    <div class="menu-row"><span class="k">CAR</span><span id="menu-car-swatch"></span><span id="menu-car">—</span></div>
+    <p class="hint">← → track &nbsp;·&nbsp; ↑ ↓ car &nbsp;·&nbsp; ENTER race</p>
+  </div>
+  <p class="controls">Drive: WASD or arrow keys · SPACE handbrake drift · P pause · R restart · M sound</p>
+  <p class="fine">Brake early for the hairpin. The pack stays close — all three laps count.</p>
+</div>
+
+<!-- Finish: full standings -->
+<div id="finish" class="hidden">
+  <h2>RACE COMPLETE</h2>
+  <div id="finish-rows"></div>
+  <p class="hint">Press R to race again</p>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

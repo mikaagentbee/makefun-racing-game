@@ -1,0 +1,74 @@
+/* Emberline Grand Prix — interface styling. The HUD lives on the screen
+   edges so the road itself stays clean. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #101408; }
+body { font-family: "Segoe UI", Verdana, sans-serif; color: #fff; }
+#game { position: fixed; inset: 0; display: block; }
+.hidden { display: none !important; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+#hud-top {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 10px;
+}
+.hud-box {
+  background: rgba(8, 12, 8, 0.78); border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px; padding: 8px 14px; font-weight: 800; letter-spacing: 0.06em;
+  font-size: 20px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); white-space: nowrap;
+}
+.hud-box.small { font-size: 13px; padding: 6px 10px; }
+#hud-pos { color: #ffd23f; }
+#hud-track {
+  position: absolute; top: 14px; left: 16px; font-weight: 800; letter-spacing: 0.12em;
+  font-size: 15px; color: #fff; background: rgba(8, 12, 8, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 8px; padding: 8px 12px;
+}
+#hud-right { position: absolute; top: 14px; right: 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+#minimap { border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 8px; background: rgba(8, 12, 8, 0.72); }
+#hud-bottom { position: absolute; bottom: 16px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: flex-end; }
+#hud-speed-wrap { background: rgba(8, 12, 8, 0.78); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px; padding: 6px 16px; }
+#hud-speed { font-size: 44px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+#hud-speed-unit { font-size: 15px; font-weight: 700; color: #ffd23f; margin-left: 6px; }
+#hud-flags { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+.hud-box.warn { color: #ffb020; border-color: #ffb020; font-size: 15px; }
+.hud-box.drift { color: #7df9ff; border-color: #7df9ff; font-size: 15px; }
+#countdown {
+  position: absolute; top: 38%; left: 50%; transform: translate(-50%, -50%);
+  font-size: 120px; font-weight: 900; color: #ffd23f;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
+}
+#hud-msg {
+  position: absolute; top: 30%; left: 50%; transform: translate(-50%, -50%);
+  font-size: 64px; font-weight: 900; letter-spacing: 0.08em; color: #fff;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.5);
+}
+#hud-mute { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); font-size: 12px; opacity: 0.75; letter-spacing: 0.08em; }
+#hud-help { position: absolute; bottom: 16px; right: 16px; font-size: 12px; opacity: 0.75; }
+
+#menu, #finish {
+  position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px;
+  background: radial-gradient(ellipse at center, rgba(20, 28, 16, 0.55), rgba(8, 10, 6, 0.88));
+  text-align: center; padding: 20px;
+}
+#menu h1 {
+  font-size: 64px; line-height: 0.95; font-weight: 900; letter-spacing: 0.04em;
+  color: #ffd23f; text-shadow: 0 4px 0 #7a2e00, 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+#menu .sub { font-size: 17px; opacity: 0.92; }
+.menu-card {
+  background: rgba(8, 12, 8, 0.8); border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px; padding: 18px 24px; min-width: 520px;
+}
+.menu-row { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 700; padding: 6px 0; }
+.menu-row .k { color: #ffd23f; letter-spacing: 0.1em; font-size: 14px; width: 64px; text-align: left; }
+#menu-car-swatch { width: 22px; height: 22px; border-radius: 5px; border: 2px solid #fff; display: inline-block; }
+.hint { font-size: 14px; opacity: 0.8; margin-top: 8px; }
+.controls { font-size: 15px; }
+.fine { font-size: 13px; opacity: 0.7; font-style: italic; }
+#finish h2 { font-size: 48px; font-weight: 900; color: #ffd23f; letter-spacing: 0.05em; }
+#finish-rows { min-width: 420px; background: rgba(8, 12, 8, 0.8); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 12px; padding: 12px 20px; }
+.frow { display: flex; gap: 12px; align-items: center; font-size: 19px; font-weight: 700; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.frow:last-child { border-bottom: none; }
+.frow .dot { width: 16px; height: 16px; border-radius: 4px; display: inline-block; }
+.frow span:last-child { margin-left: auto; font-variant-numeric: tabular-nums; }
